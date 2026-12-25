@@ -43,10 +43,10 @@ Real life is where learning happens. Not-doing is also important. This writing w
 
 This site divides the challenge into two spaces: The Way and The Work.
 
-The Way is the inner work. Developing who you are as a leader, how you hold yourself, what you notice.
+The Way presents thoughts on the inner work. Developing who you are as a leader, how you hold yourself, what you notice.
 
-The Work is the outer practice. Concrete things you do on a Tuesday afternoon when something's gone wrong. It won't tell you what to do. It will provide a palette of options to get the job done.
+The Work is the outer practice. Concrete skills that can make up a Tech Lead's repertoire. Rather than a guide to doing the job, it presents a model of how to grow and key skills and skill sets you need to be well rounded.
 
-Between the two of them they present the path of a Tech Lead, the skills and navigation that you can grow, and a perspective built on old wisdom, to build a sense of what to choose.
+Between the two of them they present the path of a Tech Lead, the skills and navigation that you can grow, mixed in with my perspective, built on old wisdom to help wise choices in tricky situations.
 
-Stories from thirty years of leading teams. Some that worked. Some that didn't. Lessons drawn out of them, the way they came to me.
+At the heart of it all are stories from twenty years of leading teams and the lessons I've drawn out of them.
