@@ -13,15 +13,4 @@ description: "The craft of technical leadership — structures, practices, and t
 
 <p class="section-external">
   Currently living at <a href="https://well-rounded-tech-lead.dev" rel="noopener">well-rounded-tech-lead.dev</a>.
-  <br>Taking you there in <span id="countdown">10</span>…
 </p>
-
-<script>
-  const dest = "https://well-rounded-tech-lead.dev";
-  let n = 10;
-  const el = document.getElementById("countdown");
-  const tick = setInterval(() => {
-    el.textContent = --n;
-    if (n <= 0) { clearInterval(tick); window.location = dest; }
-  }, 1000);
-</script>

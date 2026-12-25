@@ -48,6 +48,7 @@ src/
   feed.njk                   ← /feed.xml
   sitemap.njk                ← /sitemap.xml
   robots.njk                 ← /robots.txt
+  404.njk                    ← page shown for addresses that do not exist
   way/
     index.njk                ← section listing
     posts/
@@ -66,6 +67,7 @@ src/
     post.njk                 ← extends base; reading layout, article data, previous/next links
   images/
     social-card.png          ← link preview image
+    favicon.png, apple-touch-icon.png  ← site icon (the ring from the homepage ornament)
   styles/
     main.css                 ← all styles; design tokens at the top
   _data/

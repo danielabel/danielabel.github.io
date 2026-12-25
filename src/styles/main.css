@@ -32,6 +32,9 @@ body {
   color: var(--ink);
   font-family: "Cormorant Garamond", serif;
   position: relative;
+  /* Fill the screen, or the background repeats and shows a seam on short pages */
+  min-height: 100vh;
+  min-height: 100svh;
   background-image:
     radial-gradient(ellipse at 30% 20%, rgba(180, 140, 90, 0.08), transparent 60%),
     radial-gradient(ellipse at 70% 80%, rgba(120, 100, 70, 0.06), transparent 55%);
@@ -62,8 +65,6 @@ body::after {
 /* ── Homepage ── */
 
 body.home {
-  min-height: 100vh;
-  min-height: 100svh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -224,6 +225,19 @@ body.home.visited .home-nav {
   animation: breathe 6s ease-in-out infinite;
 }
 
+/* Reduced motion: show the homepage at once, with nothing moving */
+@media (prefers-reduced-motion: reduce) {
+  body.home .word,
+  body.home .ornament,
+  body.home .attribution,
+  body.home .home-intro,
+  body.home .home-nav {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
 /* ── Section index ── */
 
 .section-page {
@@ -381,6 +395,20 @@ body.home.visited .home-nav {
   margin-bottom: 1.5em;
 }
 
+.post-body ul,
+.post-body ol {
+  margin-bottom: 1.5em;
+  padding-left: 1.5em;
+}
+
+.post-body li + li {
+  margin-top: 0.75em;
+}
+
+.post-body li > p:last-child {
+  margin-bottom: 0;
+}
+
 .post-body h2 {
   font-family: "Cormorant Unicase", serif;
   font-size: 1.2rem;
@@ -414,7 +442,7 @@ body.home.visited .home-nav {
   text-underline-offset: 3px;
 }
 
-/* ── Subscribe block ── */
+/* ── Previous / next ── */
 
 .post-nav {
   display: flex;
@@ -451,6 +479,8 @@ body.home.visited .home-nav {
 .post-nav a:hover {
   text-decoration-color: var(--ink);
 }
+
+/* ── Subscribe block ── */
 
 .subscribe-block {
   margin-top: 4rem;
