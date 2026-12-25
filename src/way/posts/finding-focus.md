@@ -1,5 +1,6 @@
 ---
-title: "About: Finding Focus (Finding the Way, part 2)"
+title: "Finding Focus (Finding the Way, part 2)"
+searchTitle: "Finding Focus: when your team has too much to do"
 date: 2026-11-25
 description: "Too much to do is the curse of a successful team."
 ---

@@ -1,5 +1,6 @@
 ---
-title: "About: Where You Begin"
+title: "Where You Begin"
+searchTitle: "Where You Begin: leading a team that's in trouble"
 date: 2026-05-30
 ---
 

@@ -1,5 +1,6 @@
 ---
-title: "About: Getting Somewhere (Finding the Way, part 1)"
+title: "Getting Somewhere (Finding the Way, part 1)"
+searchTitle: "Getting Somewhere: planning when you can't know the answers"
 date: 2026-11-13
 ---
 

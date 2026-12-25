@@ -1,5 +1,5 @@
 ---
-title: "About: The Way"
+title: "About the Way"
 date: 2026-05-14
 updated: 2026-12-25
 ---

@@ -17,12 +17,13 @@ Drop a Markdown file in `src/way/posts/` with this front matter:
 
 ```yaml
 ---
-title: "About: Your Title Here"
+title: "Your Title Here"
+searchTitle: "Your Title Here: what the post is about"
 date: 2026-05-01
 ---
 ```
 
-Titles follow the pattern **About: Title Case Phrase** — check existing posts for consistency.
+`title` is the headline on the site, in Title Case. `searchTitle` is what Google and browser tabs show: the headline, then plainly what the post is about. If it is left out, the headline is used.
 
 Push to `main` and GitHub Actions builds and deploys automatically.
 

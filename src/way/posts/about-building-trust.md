@@ -1,5 +1,6 @@
 ---
-title: "About: Building Trust"
+title: "Building Trust"
+searchTitle: "Building Trust: trust as a structure in an engineering team"
 date: 2026-05-18
 ---
 

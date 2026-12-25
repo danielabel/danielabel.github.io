@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{{ (title + " — ") if title }}{{ site.title }}</title>
+  {#- Posts show their search title alone; other pages keep the site name -#}
+  <title>{% if date %}{{ searchTitle or title }}{% else %}{{ (title + " - ") if title }}{{ site.title }}{% endif %}</title>
   <meta name="description" content="{{ description or postDescription or site.description }}">
   <link rel="canonical" href="{{ site.url }}{{ page.url }}">
 

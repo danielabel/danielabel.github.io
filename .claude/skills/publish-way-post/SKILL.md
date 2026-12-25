@@ -17,17 +17,18 @@ The author's words are theirs. Your job is to convert, not to edit.
 ## Steps
 
 1. Read the pasted text. Do not change it.
-2. Report back briefly: proposed filename, title, date, and any issues you can see. Then stop and wait.
+2. Report back briefly: proposed filename, title, search title, date, and any issues you can see. Then stop and wait.
 3. On approval, write `src/way/posts/<slug>.md` with this front matter only:
 
    ```yaml
    ---
-   title: "About: Title Case Phrase"
+   title: "Title Case Phrase"
+   searchTitle: "Title Case Phrase: what the post is about"
    date: YYYY-MM-DD
    ---
    ```
 
-   Check existing posts so the title follows the `About: Title Case Phrase` pattern.
+   `title` is the author's headline, with no "About:" prefix. `searchTitle` is what Google and browser tabs show: the headline, then plainly what the post is about. Suggest one and use only wording the author approves.
 4. The first subheading in the paste is the epigraph. Write it as a blockquote with the attribution on the next line:
 
    ```markdown

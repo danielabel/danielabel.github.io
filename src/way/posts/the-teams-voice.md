@@ -1,5 +1,6 @@
 ---
-title: "About: The Team's Voice"
+title: "The Team's Voice"
+searchTitle: "The Team's Voice: leading a team after a failed project"
 date: 2026-06-08
 updated: 2026-11-17
 ---

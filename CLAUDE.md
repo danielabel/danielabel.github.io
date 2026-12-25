@@ -87,7 +87,14 @@ date: 2026-05-01
 `posts.json` supplies the layout, tag, and section automatically.
 
 ### Post title convention
-Titles follow the pattern **`About: Title Case Phrase`** — check existing posts before publishing to ensure consistency.
+`title` is the headline on the site: a **Title Case Phrase**, with no "About:" prefix.
+
+`searchTitle` is what Google and browser tabs show. Start it with the headline, then say plainly what the post is about. Agree the wording with the author. If it is left out, the headline is used.
+
+```yaml
+title: "Finding Focus (Finding the Way, part 2)"
+searchTitle: "Finding Focus: when your team has too much to do"
+```
 
 ## Draft workflow — two tiers
 
