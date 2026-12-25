@@ -56,7 +56,7 @@ The team couldn't say no to all general maintenance, but they did give it a budg
 
 ## Principle: A team needs space to hold what is most important
 
-The workshop gave the team a pause, and asked them for their truth. That truth became a mission, and the mission cleared the space to work in.
+The workshop gave the team a pause, and [asked them for their truth](/way/posts/the-teams-voice/). That truth became a mission, and the mission cleared the space to work in.
 
 Before the workshop-driven reset, the team was always full. Owning a hundred things, they could easily be given another - after all, what's one more? Owning a clear goal meant not only could they say no, but non-aligned work was less likely to come their way. Clearing away noise and keeping it away.
 

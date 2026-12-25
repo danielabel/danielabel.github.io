@@ -10,6 +10,25 @@ layout: layouts/base.njk
   <div class="post-body">
     {{ content | safe }}
   </div>
+  {#- Collections are sorted newest first, so the "next" item in the list is the older post -#}
+  {%- set olderPost = collections[section] | getNextCollectionItem %}
+  {%- set newerPost = collections[section] | getPreviousCollectionItem %}
+  {%- if olderPost or newerPost %}
+  <nav class="post-nav" aria-label="More articles">
+    {%- if olderPost %}
+    <div class="post-nav-item">
+      <span class="post-nav-label">Previous</span>
+      <a href="{{ olderPost.url }}" rel="prev">{{ olderPost.data.title }}</a>
+    </div>
+    {%- endif %}
+    {%- if newerPost %}
+    <div class="post-nav-item post-nav-next">
+      <span class="post-nav-label">Next</span>
+      <a href="{{ newerPost.url }}" rel="next">{{ newerPost.data.title }}</a>
+    </div>
+    {%- endif %}
+  </nav>
+  {%- endif %}
   <div class="subscribe-block">
     <p class="subscribe-label">Register for updates and new articles</p>
     <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="c57448c1-a19e-4653-ad82-bdcb613abf42"></script>

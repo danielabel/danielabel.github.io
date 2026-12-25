@@ -64,7 +64,7 @@ I'm rarely entering an empty space. And 9 times out of 10, key pieces of the sol
 
 ## Reject the labels that blind us 
 
-Chuang Tzu (A Taoist philosopher) told stories about how trying to force or control reality leads to disruption. He wrote that letting go of labelling allows us to see the real shape of things. He also wrote lovely parables about trees and Oxen. 
+Chuang Tzu (A Taoist philosopher) told stories about how [trying to force or control reality](/way/posts/beginning/) leads to disruption. He wrote that letting go of labelling allows us to see the real shape of things. He also wrote lovely parables about trees and Oxen. 
 
 Fighting where you are is exhausting. And it achieves nothing. Accepting where you are; not as resignation but as clarity, is when you can actually start moving. That's active surrender. Not giving up, but giving in. It helps find the flow, or 'wu wei' forward.
 

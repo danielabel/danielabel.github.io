@@ -70,7 +70,7 @@ Then one day I found it, printed almost verbatim in a book. It guided me to surr
 
 This principle changes how plans work. Instead of betting everything on arriving at fixed points and aligning, we can build plans that invite learning and assessment. Instead of "are we there yet," the question becomes "are we facing toward better?" Every step taken answers something. Every step is the start of the next question.
 
-Destinations point the way, and guide us forward, until they stop mattering. This provides a looseness that demands focus and tight cycles of assessment, but allows teams to learn and explore whilst bringing home value against a real problem.
+Destinations point the way, and guide us forward, until they stop mattering. This provides [a looseness that demands focus](/way/posts/finding-focus/) and tight cycles of assessment, but allows teams to learn and explore whilst bringing home value against a real problem.
 
 In Tao-ish terms that's about flowing forward, accepting the unknowable but acting anyway. Making the hard things simple, before they become too large. Planting seedlings, don't plan monuments.
 

@@ -13,7 +13,7 @@ There was stress, tears, arguments and failures. Once I realised the complexity 
 
 No one hands you a manual when you become a Tech Lead.
 
-You were good at the work, so they handed you a team. No one mentioned the shift in world-view required. The balancing act between expert engineer, truthful soothsayer, damage mitigator and cat herder. So many new skills: how to disagree, or even better, find agreement that sticks. Holding a room, delegating, and accurate focus. How not to be exhausted.
+You were good at the work, so they handed you a team. No one mentioned the shift in world-view required. The balancing act between expert engineer, truthful soothsayer, damage mitigator and cat herder. So many new skills: how to disagree, or even better, find agreement that sticks. Holding a room, [delegating](/way/posts/about-building-trust/), and [accurate focus](/way/posts/finding-focus/). How not to be exhausted.
 
 I figured it out by getting it wrong first. I think most of us do. Took a few bruises and quite a few sleepless nights pushing against the grain, trying so, so hard to make magic happen and will the right things into place.
 
