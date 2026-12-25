@@ -17,14 +17,14 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 26
           cache: npm
       - run: npm ci
       - run: npm run build
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
@@ -36,14 +36,32 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
-      - name: Smoke test
+        uses: actions/deploy-pages@v5
+      # Checks every page in the live sitemap, so new posts are covered automatically.
+      # The Work is not in the sitemap, so it is listed by name.
+      - name: Check the live site
+        env:
+          SITE: https://wayofthetechlead.com
         run: |
+          get() { curl -s --max-time 10 "$1?check=$RANDOM"; }
+          status() { curl -s --max-time 10 -o /dev/null -w "%{http_code}" "$1?check=$RANDOM" || true; }
+
+          check() {
+            FAILED=""
+            PAGES=$(get "$SITE/sitemap.xml" | grep -o '<loc>[^<]*' | sed 's/<loc>//' || true)
+            if [ -z "$PAGES" ]; then FAILED="sitemap.xml has no pages"; return 1; fi
+            for URL in $PAGES "$SITE/work/" "$SITE/feed.xml" "$SITE/styles/main.css"; do
+              CODE=$(status "$URL")
+              if [ "$CODE" != "200" ]; then FAILED="$FAILED $URL ($CODE)"; fi
+            done
+            if ! get "$SITE/" | grep "Way of the Tech Lead" > /dev/null; then FAILED="$FAILED homepage text missing"; fi
+            [ -z "$FAILED" ]
+          }
+
           for i in {1..8}; do
-            STATUS=$(curl -s -o /dev/null -w "%{http_code}" https://wayofthetechlead.com/)
-            if [ "$STATUS" = "200" ]; then echo "Site up ✓"; exit 0; fi
-            echo "Attempt $i: got $STATUS, retrying in 15s..."
-            sleep 15
+            if check; then echo "Site is up"; exit 0; fi
+            echo "Attempt $i: $FAILED"
+            if [ "$i" -lt 8 ]; then sleep 15; fi
           done
-          echo "Site still returning $STATUS after retries — re-run this job to redeploy"
+          echo "The live site is not right. Check Settings > Pages is set to GitHub Actions, then re-run this job."
           exit 1
