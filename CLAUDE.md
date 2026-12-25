@@ -30,7 +30,7 @@ Before deploying anything, run the dev server and check it in the browser.
 npm start
 ```
 
-Note: `.claude/launch.json` uses `npx eleventy --serve` directly (not `npm start`) because the preview server's shell doesn't resolve `node_modules/.bin` the same way npm does.
+Note: `.claude/launch.json` uses `npx @11ty/eleventy --serve` directly (not `npm start`) because the preview server's shell doesn't resolve `node_modules/.bin` the same way npm does.
 
 ## Never replace third-party widgets with custom code
 Do not replace the Beehiiv embed, or any other third-party widget, with a custom HTML/JS implementation. This is a bad choice — third-party APIs change without notice and custom replacements break silently, often in ways that are invisible to the user (e.g. a form that appears to submit but doesn't). Always use the official embed provided by the service.
@@ -41,12 +41,18 @@ Commit directly to `main`. GitHub Actions handles the build and deploy automatic
 ## Site structure
 
 ```
+.eleventy.js                 ← collections, filters, draft exclusion
+.github/workflows/deploy.yml ← builds and publishes on push to main
 src/
-  index.njk                  ← frontispiece (Lao Tzu quote + nav)
+  index.njk                  ← frontispiece (Lao Tzu quote, site name, nav)
+  feed.njk                   ← /feed.xml
+  sitemap.njk                ← /sitemap.xml
+  robots.njk                 ← /robots.txt
   way/
     index.njk                ← section listing
     posts/
       posts.json             ← sets layout, tags, section for all posts
+      posts.11tydata.js      ← builds each post's description from its first paragraph
       drafts/                ← excluded from production builds
         drafts.json
   work/
@@ -54,14 +60,16 @@ src/
     posts/
       posts.json
   _includes/layouts/
-    base.njk                 ← HTML shell, fonts, CSS link
+    base.njk                 ← HTML shell: titles, meta tags, fonts, CSS link, analytics
     home.njk                 ← extends base; full-screen centred layout
     section-index.njk        ← extends base; section listing layout
-    post.njk                 ← extends base; reading layout
+    post.njk                 ← extends base; reading layout, article data, previous/next links
+  images/
+    social-card.png          ← link preview image
   styles/
     main.css                 ← all styles; design tokens at the top
   _data/
-    site.js                  ← title, url, description
+    site.js                  ← title, url, description, author
 ```
 
 ## Opening quote convention
@@ -85,6 +93,8 @@ date: 2026-05-01
 ```
 
 `posts.json` supplies the layout, tag, and section automatically.
+
+`date` is the day the post goes live. When the text is later rewritten, add `updated: YYYY-MM-DD` below it. The article data and sitemap use both dates.
 
 ### Post title convention
 `title` is the headline on the site: a **Title Case Phrase**, with no "About:" prefix.
@@ -132,26 +142,19 @@ Before starting any work, pull from origin in case other agents have committed c
 git fetch origin && git merge origin/main
 ```
 
-## GitHub Pages — custom domain (CNAME)
-The CNAME file must be present in `_site/` for GitHub Pages to keep the custom domain across deployments. It is copied via `.eleventy.js`:
+## GitHub Pages: publishing and custom domain
+The repo's Pages source must stay set to **GitHub Actions** (Settings > Pages), so that only `.github/workflows/deploy.yml` publishes the site.
 
-```js
-eleventyConfig.addPassthroughCopy({ "CNAME": "CNAME" });
-```
+It was once set to "Deploy from a branch". Every push then published twice, the raw repo files and the built site, and whichever finished last won. When the raw files won, every page returned a 404. If the whole site 404s after a push, check this setting first.
 
-Do not remove this line. Without it, `wayofthetechlead.com` 404s after every deploy because GitHub Pages drops the custom domain when CNAME is absent from the artifact.
+The custom domain is also set in Settings > Pages. GitHub ignores a `CNAME` file when a workflow publishes the site, so the repo does not need one.
 
-## Newsletter — Beehiiv
-Subscribe form uses a custom-styled HTML form (not the Beehiiv iframe widget) to match the site aesthetic. It submits via `fetch` to:
+## Newsletter: Beehiiv
+The subscribe form is Beehiiv's official embed script. Do not replace it with custom code (see "Never replace third-party widgets with custom code").
 
-```
-POST https://subscribe-forms.beehiiv.com/api/v3/publications/{publicationId}/subscriptions
-```
-
-- Publication ID: `67728396-806b-48bd-a082-3e11ff06a4a5`
 - Form ID: `c57448c1-a19e-4653-ad82-bdcb613abf42`
 
-The form appears on `/way/` (section index) and at the bottom of every post. The JS handler lives in `src/_includes/layouts/base.njk`.
+The form appears on `/way/` (`src/way/index.njk`) and at the bottom of every post (`src/_includes/layouts/post.njk`). A small script in `src/_includes/layouts/base.njk` only gives the embedded frame an accessible title.
 
 ## Link style — sitewide pattern
 All clickable links use ink colour + fine underline with offset:
@@ -163,7 +166,7 @@ text-underline-offset: 0.25em;
 text-decoration-color: rgba(42, 37, 32, 0.25);
 ```
 
-Hover darkens the underline to full ink. This applies to `.home-nav a`, `.section-back`, `.post-back`, and `.post-list a`.
+Hover darkens the underline to full ink. This applies to `.home-nav a`, `.section-back`, `.post-back`, `.post-list a`, and `.post-nav a`.
 
 ## Homepage quote animation
 The Lao Tzu quote on the homepage animates in word-by-word, grouped by stanza (one line at a time with pauses between). Each `<span class="word">` has an `animation-delay` set in `main.css`. `<br>` tags between stanzas count as child elements and shift the nth-child positions — update delays carefully when changing the quote.
@@ -175,5 +178,5 @@ All in `:root` in `src/styles/main.css`. Section overrides work by setting `data
 --ink: #2a2520;
 --paper: #f4ede0;
 --paper-deep: #ebe1cf;
---whisper: rgba(42, 37, 32, 0.45);
+--whisper: rgba(42, 37, 32, 0.65);  /* do not go lighter: small text needs the contrast */
 ```
