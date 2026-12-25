@@ -45,6 +45,15 @@ module.exports = function (eleventyConfig) {
     });
   });
 
+  eleventyConfig.addFilter("isoDate", (date) =>
+    new Date(date).toISOString().slice(0, 10)
+  );
+
+  // Escape "<" so page text can never close the surrounding script tag
+  eleventyConfig.addFilter("jsonLd", (data) =>
+    JSON.stringify(data, null, 2).replace(/</g, "\\u003c")
+  );
+
   return {
     dir: {
       input: "src",

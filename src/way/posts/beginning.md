@@ -1,6 +1,7 @@
 ---
 title: "About: The Way"
 date: 2026-05-14
+updated: 2026-12-25
 ---
 
 > "Begin right and you are easy. Continue easy, and you are right. The right way to go easy is to forget the right way, and forget that the going is easy."

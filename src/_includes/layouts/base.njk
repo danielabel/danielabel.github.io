@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{{ (title + " — ") if title }}{{ site.title }}</title>
   <meta name="description" content="{{ description or postDescription or site.description }}">
+  <link rel="canonical" href="{{ site.url }}{{ page.url }}">
 
   <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ site.url }}/feed.xml">
 

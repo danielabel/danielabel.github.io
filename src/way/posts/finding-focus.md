@@ -1,6 +1,6 @@
 ---
 title: "About: Finding Focus (Finding the Way, part 2)"
-date: 2026-11-24
+date: 2026-11-25
 description: "Too much to do is the curse of a successful team."
 ---
 

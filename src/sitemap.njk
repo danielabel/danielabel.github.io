@@ -13,7 +13,7 @@ eleventyExcludeFromCollections: true
   {%- for post in collections.way %}
   <url>
     <loc>{{ site.url }}{{ post.url }}</loc>
-    <lastmod>{{ post.date.toISOString().slice(0, 10) }}</lastmod>
+    <lastmod>{{ (post.data.updated or post.date) | isoDate }}</lastmod>
   </url>
   {%- endfor %}
 </urlset>

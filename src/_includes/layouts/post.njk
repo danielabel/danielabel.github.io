@@ -1,11 +1,26 @@
 ---
 layout: layouts/base.njk
 ---
+{%- set pageUrl = site.url + page.url %}
+<script type="application/ld+json">
+{{ {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": title,
+  "description": description or postDescription,
+  "datePublished": page.date | isoDate,
+  "dateModified": (updated or page.date) | isoDate,
+  "author": { "@type": "Person", "name": site.author.name, "url": site.author.url },
+  "image": site.url + "/images/social-card.png",
+  "mainEntityOfPage": pageUrl,
+  "url": pageUrl
+} | jsonLd | safe }}
+</script>
 <main class="post-page">
   <a href="/{{ section }}/" class="post-back">← {{ section | capitalize }}</a>
   <header class="post-header">
     <h1 class="post-title">{{ title }}</h1>
-    <div class="post-meta">{{ page.date | readableDate }}</div>
+    <div class="post-meta">{{ page.date | readableDate }} · {{ site.author.name }}</div>
   </header>
   <div class="post-body">
     {{ content | safe }}
